@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#F9DDE2">
+<title>LaBella · proposta de site (demonstração)</title>
+<meta name="description" content="Proposta de demonstração de site para a LaBella, loja de makes e cosméticos em Campo Redondo - RN. Não é o site oficial.">
+<link rel="icon" href="assets/logo-labella.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Manrope:wght@400;500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#F9DDE2;
+  --blush-2:#FDF2F4;
+  --glitter:#E0566F;
+  --rose:#C8385A;
+  --wine:#4B0F26;
+  --wine-2:#6E1A38;
+  --ink:#2B0A17;
+  --white:#ffffff;
+  --f-title:'Bodoni Moda', Didot, 'Times New Roman', serif;
+  --f-body:'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-script:'Pinyon Script', 'Segoe Script', cursive;
+  --glitter-img:none;
+  --gold-img:none;
+  --top:30px;
+  --r-lg:28px;
+  --shadow-soft:0 20px 50px -20px rgba(75,15,38,.35);
+  --shadow-lift:0 30px 70px -25px rgba(75,15,38,.5);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blush-2);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--wine);outline-offset:3px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* grain over everything */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .05  0 0 0 0 .15  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ---------- glitter helpers ---------- */
+.glitter-bg{background-color:var(--glitter);background-image:var(--glitter-img);background-size:180px}
+.glitter-text{
+  color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-color:var(--glitter);
+  background-image:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%),var(--glitter-img);
+  background-size:300% 100%,200px;
+  animation:sheen 4.5s cubic-bezier(.5,0,.3,1) infinite, drift 14s linear infinite;
+}
+@keyframes sheen{0%{background-position:120% 0,0 0}60%,100%{background-position:-60% 0,120px 40px}}
+@keyframes drift{}
+.confirm{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;
+  padding:6px 10px;border-radius:999px;border:1.5px dashed currentColor;color:var(--wine-2);background:rgba(255,255,255,.6);white-space:normal;line-height:1.25;max-width:100%;vertical-align:middle}
+.on-dark .confirm{color:#FFD3DC;background:rgba(255,255,255,.06)}
+
+/* ---------- aviso + header ---------- */
+.demo-bar{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:60;background:var(--wine);color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:8px;font:700 10.5px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;padding:0 12px;text-align:center}
+.demo-bar span{opacity:.75;font-weight:600}
+.site-head{position:fixed;top:var(--top);left:0;right:0;z-index:50;display:flex;align-items:center;gap:16px;padding:12px clamp(16px,4vw,48px);
+  transition:background .35s, box-shadow .35s, backdrop-filter .35s}
+.site-head.scrolled{background:rgba(253,242,244,.78);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 rgba(75,15,38,.08)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 6px 16px -6px rgba(75,15,38,.5)}
+.brand b{font:italic 600 22px/1 var(--f-title);color:var(--wine);letter-spacing:-.01em}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:600;font-size:14px;color:var(--wine);position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .3s;background:var(--glitter)}
+.nav a:hover::after{transform:scaleX(1)}
+.head-wa{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;
+  background:var(--glitter);color:#fff;box-shadow:0 10px 24px -10px rgba(200,56,90,.9);position:relative;overflow:hidden}
+.head-wa svg{width:18px;height:18px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.75);align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px -8px rgba(75,15,38,.4)}
+.menu-btn i{display:block;width:18px;height:2px;background:var(--wine);border-radius:2px;position:relative}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--wine);border-radius:2px;transition:transform .3s}
+.menu-btn i::before{top:-6px}.menu-btn i::after{top:6px}
+.menu-open .menu-btn i{background:transparent}
+.menu-open .menu-btn i::before{transform:translateY(6px) rotate(45deg)}
+.menu-open .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;
+  background:
+    radial-gradient(60% 55% at 72% 42%,#FFE9EE 0%,rgba(255,233,238,0) 70%),
+    radial-gradient(80% 70% at 10% 100%,#F6C6D0 0%,rgba(246,198,208,0) 60%),
+    linear-gradient(180deg,#FCE7EB 0%,#F9DDE2 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 60% 45%,transparent 55%,rgba(75,15,38,.16) 100%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y;outline:none}
+.fallback-stroke{position:absolute;z-index:0;right:-6%;top:22%;width:78%;height:34%;border-radius:45% 55% 60% 40% / 60% 45% 55% 40%;
+  transform:rotate(-9deg);opacity:.95;box-shadow:inset 0 -20px 40px rgba(75,15,38,.25),0 40px 80px -30px rgba(200,56,90,.6);animation:fsway 9s ease-in-out infinite alternate}
+@keyframes fsway{to{transform:rotate(-5deg) translateX(-2%)}}
+.webgl-on .fallback-stroke{display:none}
+.hero-copy{position:relative;z-index:2;max-width:760px;padding:calc(var(--top) + 120px) clamp(20px,6vw,88px) 80px;pointer-events:none}
+.hero-copy::before{content:"";position:absolute;inset:0 -10% 0 0;z-index:-1;pointer-events:none;background:radial-gradient(60% 55% at 30% 50%,rgba(252,231,235,.85),rgba(252,231,235,0) 75%)}
+.hero-copy > *{pointer-events:auto}
+.script{font:400 clamp(30px,4.2vw,46px)/1 var(--f-script);color:var(--rose);margin:0 0 10px;transform:rotate(-3deg);transform-origin:left;display:inline-block}
+.hero h1{font:500 clamp(50px,7.4vw,108px)/.9 var(--f-title);letter-spacing:-.035em;color:var(--wine);margin:0}
+.hero h1 em{font-style:italic;font-weight:600;display:inline-block;padding-right:.08em}
+.hero .lead{font-size:clamp(16px,1.35vw,19px);max-width:460px;margin:22px 0 30px;color:#5a2337}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;
+  font:700 15.5px/1 var(--f-body);text-decoration:none;border:0;cursor:pointer;transition:transform .25s, box-shadow .25s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:scale(.97)}
+.btn-wine{background:var(--wine);color:#fff;box-shadow:0 16px 34px -14px rgba(75,15,38,.85)}
+.btn-wine:hover{box-shadow:0 22px 40px -14px rgba(75,15,38,.95);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.72);color:var(--wine);box-shadow:inset 0 0 0 1.5px rgba(75,15,38,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-glitter{color:#fff;text-shadow:0 1px 2px rgba(75,15,38,.4);box-shadow:0 16px 34px -14px rgba(200,56,90,.95), inset 0 1px 0 rgba(255,255,255,.5)}
+.hero-pills{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.hero-pill{display:flex;flex-direction:column;gap:2px;padding:12px 18px;border-radius:18px;min-width:150px;text-decoration:none;transition:transform .3s}
+.hero-pill:hover{transform:translateY(-3px)}
+.hero-pill small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.75}
+.hero-pill b{font:600 24px/1.05 var(--f-title)}
+.hero-pill.light{background:rgba(255,255,255,.8);color:var(--wine);box-shadow:var(--shadow-soft)}
+.hero-pill.dark{background:var(--wine);color:#fff;box-shadow:var(--shadow-soft)}
+.hero-pill.dark b{font-style:italic}
+.scene-hint{position:absolute;z-index:3;right:clamp(16px,4vw,48px);top:calc(var(--top) + 92px);display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;
+  background:rgba(255,255,255,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;font-weight:600;color:var(--wine);box-shadow:var(--shadow-soft);pointer-events:none}
+.scene-hint i{width:10px;height:10px;border-radius:50%;background:var(--glitter);box-shadow:0 0 0 0 rgba(224,86,111,.7);animation:ping 1.8s infinite}
+@keyframes ping{to{box-shadow:0 0 0 12px rgba(224,86,111,0)}}
+.scroll-cue{position:absolute;z-index:3;left:clamp(20px,6vw,88px);bottom:30px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--wine-2);text-decoration:none}
+.scroll-cue span{width:26px;height:42px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--wine-2);position:relative}
+.scroll-cue span::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--wine-2);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.tip{position:fixed;z-index:70;pointer-events:none;padding:8px 12px;border-radius:12px;background:var(--wine);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;
+  transform:translate(-50%,-140%) scale(.9);opacity:0;transition:opacity .2s, transform .2s}
+.tip.show{opacity:1;transform:translate(-50%,-140%) scale(1)}
+.tip small{display:block;font-weight:500;opacity:.75;font-size:11.5px}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--wine);color:#fff;overflow:hidden;padding:18px 0;position:relative;z-index:2}
+.marquee-track{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marquee-track span{font:italic 500 clamp(24px,3vw,34px)/1 var(--f-title);padding:0 26px;display:flex;align-items:center;gap:52px;white-space:nowrap}
+.marquee-track span::after{content:"";width:18px;height:18px;flex:none;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);background-color:var(--glitter);background-image:var(--glitter-img);background-size:60px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+.sec{padding:clamp(80px,11vw,140px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:800 12px/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--rose)}
+.eyebrow::before{content:"";width:28px;height:2px;border-radius:2px;background:currentColor}
+.h2{font:500 clamp(38px,5.6vw,72px)/.98 var(--f-title);letter-spacing:-.03em;color:var(--wine);margin:14px 0 16px}
+.h2 em{font-style:italic;font-weight:600}
+.sub{max-width:560px;color:#5a2337;margin:0}
+.reveal{transform:translateY(22px);opacity:.35;transition:transform 1s cubic-bezier(.2,.7,.2,1), opacity 1s}
+.reveal.in{transform:none;opacity:1}
+
+/* ---------- vitrine giratória ---------- */
+.vitrine{background:linear-gradient(180deg,var(--blush-2) 0%,#FBE6EA 100%);overflow:hidden}
+.vit-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.vit-ctrl{display:flex;gap:10px}
+.round{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--wine);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-soft);transition:transform .2s}
+.round:hover{transform:scale(1.07)}
+.round svg{width:22px;height:22px}
+.stage{position:relative;height:clamp(520px,62vw,600px);margin-top:30px;perspective:1100px;perspective-origin:50% 30%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.grabbing{cursor:grabbing}
+.ring{position:absolute;left:50%;top:16px;width:0;height:0;transform-style:preserve-3d}
+.face{position:absolute;left:calc(var(--cw) / -2);top:0;width:var(--cw);height:470px;--cw:min(300px,74vw);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:30px;padding:26px 24px 24px;
+  background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,244,246,.9));box-shadow:0 40px 70px -35px rgba(75,15,38,.55), inset 0 0 0 1px rgba(255,255,255,.9);
+  display:flex;flex-direction:column;align-items:center;text-align:center;opacity:var(--vis,1);transition:opacity .2s}
+.face[aria-hidden="true"]{pointer-events:none}
+.face .disc{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none;
+  box-shadow:0 0 0 6px #fff, 0 0 0 7px rgba(224,86,111,.35), 0 26px 40px -16px rgba(200,56,90,.8), inset 0 -18px 30px rgba(75,15,38,.35), inset 0 14px 24px rgba(255,255,255,.35)}
+.face .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(60% 45% at 35% 25%,rgba(255,255,255,.55),transparent 70%)}
+.face .disc svg{width:72px;height:72px;color:#fff;position:relative;z-index:1;filter:drop-shadow(0 2px 4px rgba(75,15,38,.45))}
+.face h3{font:italic 600 34px/1 var(--f-title);color:var(--wine);margin:22px 0 8px;letter-spacing:-.02em}
+.face p{font-size:14.5px;color:#5a2337;margin:0 0 14px}
+.face .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:auto}
+.chip{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--blush);color:var(--wine-2)}
+.face .btn{min-height:46px;font-size:14px;margin-top:16px;padding:0 20px}
+.turntable{position:absolute;left:50%;bottom:6px;width:min(560px,96vw);height:90px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 40%,#7a2343 0%,#4B0F26 60%,#2b0816 100%);box-shadow:0 30px 50px -20px rgba(75,15,38,.7), inset 0 6px 10px rgba(255,255,255,.18)}
+.turntable::before{content:"";position:absolute;inset:8px 18px;border-radius:50%;border:2px solid transparent;
+  background:var(--glitter-img) border-box;background-size:90px;-webkit-mask:linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8}
+.dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px auto 0;padding:0 14px;max-width:100%}
+.dots button{width:auto;height:34px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:var(--wine);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 14px -8px rgba(75,15,38,.4);transition:background .3s,color .3s}
+.dots button[aria-current="true"]{background:var(--wine);color:#fff}
+.vit-live{text-align:center;font-size:13px;color:#7b3a52;margin-top:12px}
+
+/* ---------- duas linhas ---------- */
+.linhas{background:#FBE6EA}
+.linhas-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:44px;perspective:1200px}
+.lcard{position:relative;border-radius:34px;padding:clamp(28px,4vw,48px);overflow:hidden;min-height:440px;display:flex;flex-direction:column;
+  transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);box-shadow:var(--shadow-lift)}
+.lcard::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.55),transparent 45%);mix-blend-mode:soft-light;opacity:.9}
+.lcard.fixo{background:linear-gradient(150deg,#fff 0%,#FFF1F4 60%,#FAD9E0 100%);color:var(--wine)}
+.lcard.premium{background:radial-gradient(120% 90% at 100% 0%,#8A2A4C 0%,#4B0F26 55%,#2A0715 100%);color:#fff}
+.lcard .tag{font:800 12px/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.price{filter:brightness(.78) saturate(1.35) drop-shadow(0 10px 18px rgba(200,56,90,.25));font:700 clamp(110px,15vw,200px)/.85 var(--f-title);letter-spacing:-.05em;margin:22px 0 8px;display:flex;align-items:flex-start;gap:.06em}
+.price small{font-size:.32em;letter-spacing:0;margin-top:.22em}
+.lcard h3{font:italic 600 clamp(40px,5vw,64px)/.95 var(--f-title);margin:20px 0 14px;letter-spacing:-.02em}
+.lcard p{max-width:420px;margin:0 0 14px}
+.lcard .confirm-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 24px}
+.lcard .btn{margin-top:auto;align-self:flex-start}
+.premium .gold{color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#F2C6A6;background-image:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%),var(--gold-img);background-size:300% 100%,160px;animation:sheen 5s cubic-bezier(.5,0,.3,1) infinite}
+.premium .btn-gold{background:linear-gradient(135deg,#F7D7BF,#E2A98A);color:var(--wine);box-shadow:0 16px 34px -14px rgba(0,0,0,.6)}
+.premium .orb{position:absolute;right:-60px;bottom:-60px;width:280px;height:280px;border-radius:50%;opacity:.55;filter:blur(1px);
+  background:var(--gold-img);background-size:120px;-webkit-mask:radial-gradient(circle,#000 35%,transparent 70%);mask:radial-gradient(circle,#000 35%,transparent 70%);animation:spinslow 40s linear infinite}
+.fixo .orb{position:absolute;right:-40px;top:-40px;width:240px;height:240px;border-radius:50%;opacity:.5;background:var(--glitter-img);background-size:110px;
+  -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spinslow 50s linear infinite reverse}
+@keyframes spinslow{to{transform:rotate(360deg)}}
+
+/* ---------- nécessaire ---------- */
+.nec{background:linear-gradient(180deg,#FBE6EA 0%,var(--blush-2) 30%)}
+.nec-grid{display:grid;grid-template-columns:1fr 390px;gap:36px;margin-top:40px;align-items:start}
+.nec-grid > *,.linhas-grid > *,.hist-grid > *,.map-card > *,.foot-grid > *{min-width:0}
+html,body{overflow-x:clip}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;margin:0 -2px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:var(--wine);font-weight:700;font-size:14px;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(75,15,38,.12);transition:background .25s,color .25s}
+.filters button[aria-pressed="true"]{background:var(--wine);color:#fff;box-shadow:none}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:10px}
+.item{position:relative;border:0;text-align:left;cursor:pointer;border-radius:24px;padding:16px 14px 14px;background:#fff;box-shadow:0 14px 30px -22px rgba(75,15,38,.6), inset 0 0 0 1px rgba(75,15,38,.05);
+  display:flex;flex-direction:column;gap:10px;transition:transform .25s, box-shadow .25s;min-height:180px}
+.item:hover{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(75,15,38,.7)}
+.item:active{transform:scale(.97)}
+.item .ic{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -8px 14px rgba(75,15,38,.28), 0 10px 18px -10px rgba(200,56,90,.9)}
+.item .ic svg{width:32px;height:32px;color:#fff;filter:drop-shadow(0 1px 2px rgba(75,15,38,.5))}
+.item b{font-size:15px;line-height:1.2;color:var(--wine)}
+.item small{font-size:12px;color:#8a4a60;font-weight:600}
+.item .add{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;transition:transform .3s}
+.item .add svg{width:18px;height:18px}
+.item:hover .add{transform:rotate(90deg)}
+.item .qty{position:absolute;top:12px;right:12px;min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:var(--glitter);color:#fff;font-size:13px;font-weight:800;display:none;align-items:center;justify-content:center}
+.item.has .qty{display:flex}
+.items-note{font-size:13px;color:#7b3a52;margin-top:16px}
+.bag-panel{position:sticky;top:calc(var(--top) + 86px);border-radius:32px;padding:26px 24px;background:rgba(255,255,255,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow-lift), inset 0 0 0 1px rgba(255,255,255,.9)}
+.bag-panel h3{font:italic 600 30px/1 var(--f-title);color:var(--wine);margin:0 0 6px}
+.bag-panel .muted{font-size:13.5px;color:#7b3a52;margin:0}
+.bag{position:relative;width:260px;height:230px;margin:10px auto 6px;transform-origin:50% 100%}
+.bag.wobble{animation:wobble .7s cubic-bezier(.3,.6,.3,1)}
+@keyframes wobble{0%{transform:none}20%{transform:rotate(-5deg) scaleY(.94)}45%{transform:rotate(4deg) scaleY(1.03)}70%{transform:rotate(-2deg)}100%{transform:none}}
+.bag-back{position:absolute;left:28px;right:28px;top:52px;height:50px;border-radius:50%;background:radial-gradient(50% 60% at 50% 40%,#2A0715,#4B0F26)}
+.bag-items{position:absolute;left:34px;right:34px;top:-40px;height:160px;pointer-events:none}
+.bag-items .bi{position:absolute;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -6px 10px rgba(75,15,38,.3)}
+.bag-items .bi svg{width:24px;height:24px;color:#fff}
+.bag-items .bi.drop{animation:drop .75s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{from{transform:translateY(-170px) rotate(-120deg);opacity:0}30%{opacity:1}}
+.bag-front{position:absolute;left:0;bottom:0;width:260px;height:170px;filter:drop-shadow(0 22px 22px rgba(75,15,38,.35))}
+.bag-count{position:absolute;right:10px;top:70px;z-index:3;min-width:38px;height:38px;padding:0 10px;border-radius:19px;background:var(--wine);color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 3px #fff;transition:transform .3s}
+.bag-count.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.35)}}
+.bag-list{list-style:none;margin:14px 0 16px;padding:0;max-height:230px;overflow:auto}
+.bag-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(75,15,38,.08);font-size:14px;font-weight:600;color:var(--wine)}
+.bag-list li .mini{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.bag-list li .mini svg{width:16px;height:16px;color:#fff}
+.bag-list li span{flex:1;line-height:1.2}
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:30px;height:30px;border-radius:50%;border:0;background:var(--blush);color:var(--wine);font-weight:800;cursor:pointer;font-size:16px;line-height:1}
+.stepper output{min-width:20px;text-align:center;font-weight:800}
+.bag-empty{font-size:14px;color:#8a4a60;text-align:center;padding:10px 0 4px}
+.bag-actions{display:flex;flex-direction:column;gap:10px}
+.bag-actions .btn{width:100%}
+.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.linkish{background:none;border:0;color:#7b3a52;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px}
+
+/* flyer */
+.flyer{position:fixed;left:0;top:0;z-index:80;pointer-events:none;will-change:transform}
+.flyer .in{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 20px -6px rgba(75,15,38,.6), inset 0 -6px 10px rgba(75,15,38,.3)}
+.flyer svg{width:26px;height:26px;color:#fff}
+.spark{position:fixed;z-index:81;width:8px;height:8px;pointer-events:none;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);background:#fff}
+
+/* sticky bar */
+.sticky{position:fixed;z-index:55;left:50%;bottom:max(14px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 10px;border-radius:999px;
+  background:rgba(75,15,38,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;box-shadow:0 20px 40px -14px rgba(43,10,23,.7);
+  transform:translateX(-50%) scale(.94);opacity:0;pointer-events:none;transition:opacity .35s, transform .35s}
+.sticky.show{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto}
+.mini-bag{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
+.mini-bag svg{width:24px;height:24px;color:#fff}
+.mini-bag b{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#fff;color:var(--wine);font-size:12px;font-weight:800;display:grid;place-items:center}
+.mini-bag.bump{animation:bump .45s}
+.sticky .txt{flex:1;line-height:1.15;font-size:13px}
+.sticky .txt b{display:block;font-size:15px}
+.sticky .btn{min-height:46px;padding:0 18px;font-size:14px}
+
+/* toast */
+.toast{position:fixed;z-index:85;left:50%;top:calc(var(--top) + 76px);transform:translate(-50%,-12px);opacity:0;pointer-events:none;
+  padding:12px 18px;border-radius:999px;background:#fff;color:var(--wine);font-weight:700;font-size:14px;box-shadow:var(--shadow-lift);transition:opacity .3s, transform .3s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- história ---------- */
+.historia{background:var(--blush-2);overflow:hidden}
+.hist-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.big-quote{font:italic 500 clamp(40px,5.4vw,76px)/.98 var(--f-title);color:var(--wine);letter-spacing:-.03em;margin:16px 0 22px}
+.timeline{list-style:none;margin:10px 0 0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--glitter),rgba(224,86,111,.15))}
+.timeline li{position:relative;padding:0 0 30px 64px}
+.timeline li::before{content:"";position:absolute;left:8px;top:2px;width:28px;height:28px;border-radius:50%;background-color:var(--glitter);background-image:var(--glitter-img);background-size:60px;box-shadow:0 0 0 5px var(--blush-2), 0 8px 18px -6px rgba(200,56,90,.9)}
+.timeline .yr{font:700 30px/1 var(--f-title);color:var(--wine);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.timeline p{margin:8px 0 0;color:#5a2337}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 4px 26px;margin-top:40px;scrollbar-width:thin;scrollbar-color:var(--glitter) transparent}
+.gallery figure{flex:none;width:clamp(200px,24vw,260px);margin:0;scroll-snap-align:start;background:#fff;padding:10px 10px 14px;border-radius:18px;box-shadow:var(--shadow-soft);transform:rotate(var(--rot,0deg));transition:transform .4s}
+.gallery figure:nth-child(odd){--rot:-2deg}.gallery figure:nth-child(even){--rot:2deg}
+.gallery figure:hover{transform:rotate(0) translateY(-6px)}
+.gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--blush)}
+.gallery figcaption{font:italic 600 18px/1.1 var(--f-title);color:var(--wine);margin-top:10px;padding:0 4px}
+.credit{font-size:12.5px;color:#8a4a60}
+
+/* ---------- como chegar ---------- */
+.chegar{background:linear-gradient(180deg,var(--blush-2),#FBE6EA)}
+.map-card{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:34px;overflow:hidden;background:#fff;box-shadow:var(--shadow-lift);margin-top:40px}
+.map-info{padding:clamp(26px,4vw,46px)}
+.map-info address{font-style:normal;font:500 clamp(26px,2.8vw,34px)/1.12 var(--f-title);color:var(--wine);margin:10px 0 20px}
+.map-info dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0 0 26px;font-size:15px}
+.map-info dt{font-weight:800;color:var(--wine)}
+.map-info dd{margin:0;color:#5a2337}
+.map-info .cta{gap:10px}
+.map-frame{position:relative;min-height:380px;background:var(--blush)}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.75) hue-rotate(-12deg) contrast(1.02)}
+.map-frame::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 10px #fff, inset 0 0 60px rgba(224,86,111,.25);border-radius:0}
+
+/* ---------- footer ---------- */
+footer{background:var(--wine);color:#fff;padding:70px 0 120px;position:relative;overflow:hidden}
+footer .script{color:#FFB9C8;font-size:clamp(40px,6vw,70px)}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;margin-top:20px}
+footer h4{font:800 12px/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:#FFB9C8;margin:0 0 14px}
+footer p,footer a{font-size:15px;color:#fbe3e9}
+footer a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.demo-note{margin-top:46px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:13.5px;color:#f4cfd9}
+.demo-note b{color:#fff}
+
+/* ---------- mobile ---------- */
+.nav-mobile{display:none}
+@media (max-width:899px){
+  :root{--top:28px}
+  .demo-bar{font-size:9.5px;letter-spacing:.08em}
+  .demo-bar span{display:none}
+  .nav,.head-wa .lbl{display:none}
+  .head-wa{margin-left:auto;padding:0;width:44px;height:44px;justify-content:center}
+  .menu-btn{display:flex}
+  .site-head{gap:10px;padding:10px 14px}
+  .brand img{width:38px;height:38px}
+  .nav-mobile{position:fixed;inset:0;z-index:45;background:rgba(253,242,244,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:100px 28px 40px;
+    opacity:0;pointer-events:none;transition:opacity .35s}
+  .menu-open .nav-mobile{opacity:1;pointer-events:auto}
+  .nav-mobile a{font:italic 600 40px/1.15 var(--f-title);color:var(--wine);text-decoration:none;transform:translateY(12px);transition:transform .4s}
+  .menu-open .nav-mobile a{transform:none}
+  .hero{min-height:100svh;display:flex;align-items:flex-end}
+  .hero-copy{padding:0 20px 92px;width:100%}
+  .hero-copy::before{content:"";position:absolute;inset:-60px 0 0 0;z-index:-1;background:linear-gradient(180deg,rgba(249,221,226,0) 0%,rgba(249,221,226,.86) 22%,#F9DDE2 60%);pointer-events:none}
+  .hero .lead{margin:14px 0 20px;font-size:15.5px}
+  .cta .btn{flex:1 1 auto}
+  .hero-pills{display:none}
+  .scene-hint{left:50%;right:auto;transform:translateX(-50%);top:calc(var(--top) + 74px);bottom:auto;font-size:12px;padding:8px 14px;white-space:nowrap}
+  .scroll-cue{display:none}
+  .fallback-stroke{right:-30%;top:16%;width:130%;height:26%}
+  .linhas-grid,.nec-grid,.hist-grid,.map-card,.foot-grid{grid-template-columns:1fr}
+  .lcard{min-height:0}
+  .items{grid-template-columns:repeat(2,1fr);gap:10px}
+  .item{min-height:168px;padding:14px 12px 12px}
+  .item .ic{width:54px;height:54px}
+  .bag-panel{position:relative;top:0}
+  .face{height:450px}
+  .map-frame{min-height:300px}
+  .hist-grid{gap:20px}
+  .vit-ctrl{display:none}
+  .dots button{padding:0 11px;font-size:12.5px;height:32px}
+}
+@media (min-width:900px){ .sticky{left:auto;right:24px;transform:scale(.94);width:400px} .sticky.show{transform:scale(1)} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{transform:none;opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar" role="note">Proposta de demonstração · não é o site oficial <span>· feita para apresentação à LaBella</span></div>
+
+<header class="site-head" id="head">
+  <a class="brand" href="#topo" aria-label="LaBella, início"><img src="assets/logo-labella.jpg" alt="Logo LaBella" width="42" height="42"><b>LaBella</b></a>
+  <nav class="nav" aria-label="Seções">
+    <a href="#vitrine">Vitrine</a><a href="#linhas">R$ 10 &amp; Premium</a><a href="#necessaire">Nécessaire</a><a href="#historia">História</a><a href="#chegar">Como chegar</a>
+  </nav>
+  <a class="head-wa wa-link" data-msg="Olá, LaBella! Vim pelo site e queria tirar uma dúvida." href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+    <span class="lbl">WhatsApp</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMobile"><i></i></button>
+</header>
+<nav class="nav-mobile" id="navMobile" aria-label="Menu">
+  <a href="#vitrine">Vitrine</a><a href="#linhas">R$ 10 &amp; Premium</a><a href="#necessaire">Nécessaire</a><a href="#historia">Nossa história</a><a href="#chegar">Como chegar</a>
+</nav>
+
+<main id="topo">
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero" aria-label="Abertura">
+  <div class="fallback-stroke glitter-bg" aria-hidden="true"></div>
+  <canvas id="scene" aria-label="Pincelada de glitter rosa com batom, gloss, pincéis e pó compacto flutuando. Toque em um produto para colocá-lo na nécessaire." role="img"></canvas>
+  <div class="hero-copy">
+    <p class="script">Tudo para sua beleza</p>
+    <h1>Amor, make<br><em class="glitter-text">e cuidado.</em></h1>
+    <p class="lead">Makes e cosméticos desde 2015, em Campo Redondo - RN. Uma linha com preço fixo de R$ 10 e uma linha premium para quem quer ir além.</p>
+    <div class="cta">
+      <a class="btn btn-wine" href="#necessaire">Montar minha nécessaire
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost wa-link" data-msg="Olá, LaBella! Vim pelo site e queria tirar uma dúvida." href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="hero-pills">
+      <a class="hero-pill light" href="#linhas"><small>Preço fixo</small><b class="glitter-text">R$ 10</b></a>
+      <a class="hero-pill dark" href="#linhas"><small>Seleção</small><b>Linha premium</b></a>
+    </div>
+  </div>
+  <div class="scene-hint" id="sceneHint" aria-hidden="true"><i></i><span>Toque nos produtos que flutuam</span></div>
+  <a class="scroll-cue" href="#vitrine"><span></span>Role para a vitrine</a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Maquiagens</span><span>Perfumaria</span><span>Pincéis</span><span>Skin Care</span><span>Preço fixo R$ 10</span><span>Linha premium</span>
+  <span>Maquiagens</span><span>Perfumaria</span><span>Pincéis</span><span>Skin Care</span><span>Preço fixo R$ 10</span><span>Linha premium</span>
+</div></div>
+
+<!-- ============ VITRINE ============ -->
+<section class="sec vitrine" id="vitrine" aria-labelledby="vitTitle">
+  <div class="wrap">
+    <div class="vit-head reveal">
+      <div>
+        <span class="eyebrow">Vitrine giratória</span>
+        <h2 class="h2" id="vitTitle">Gire e escolha <em>o seu mundo.</em></h2>
+        <p class="sub">Arraste para os lados, como um expositor de loja. Cada vitrine leva direto aos itens da nécessaire.</p>
+      </div>
+      <div class="vit-ctrl">
+        <button class="round" id="vitPrev" aria-label="Categoria anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="round" id="vitNext" aria-label="Próxima categoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="stage" id="stage" tabindex="0" aria-roledescription="carrossel" aria-label="Categorias. Use as setas do teclado para girar.">
+    <div class="turntable" aria-hidden="true"></div>
+    <div class="ring" id="ring"></div>
+  </div>
+  <div class="dots" id="dots" role="group" aria-label="Escolher categoria"></div>
+  <p class="vit-live" id="vitLive" aria-live="polite"></p>
+</section>
+
+<!-- ============ LINHAS ============ -->
+<section class="sec linhas" id="linhas" aria-labelledby="linTitle">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Duas linhas, um só carinho</span>
+      <h2 class="h2" id="linTitle">Do básico de todo dia <em>ao mimo especial.</em></h2>
+    </div>
+    <div class="linhas-grid">
+      <article class="lcard fixo reveal" data-tilt>
+        <div class="orb" aria-hidden="true"></div>
+        <span class="tag">Linha preço fixo</span>
+        <div class="price glitter-text" aria-label="R$ 10"><small>R$</small>10</div>
+        <p><b>Preço fixo de R$ 10,00</b> em uma linha da loja. Dá para montar a nécessaire inteira sem fazer conta.</p>
+        <div class="confirm-row"><span class="confirm">[CONFIRMAR] quais itens entram</span><span class="confirm">[CONFIRMAR] foto da linha</span></div>
+        <a class="btn btn-wine wa-link" data-msg="Olá, LaBella! Quais produtos estão na linha de preço fixo de R$ 10?" href="#" target="_blank" rel="noopener">Perguntar o que tem por R$ 10</a>
+      </article>
+      <article class="lcard premium on-dark reveal" data-tilt>
+        <div class="orb" aria-hidden="true"></div>
+        <span class="tag">Seleção especial</span>
+        <h3 class="gold">Linha<br>premium</h3>
+        <p>Produtos selecionados para quem quer ir além: acabamento, textura e duração para os dias que pedem mais.</p>
+        <div class="confirm-row"><span class="confirm">[CONFIRMAR] marcas e itens</span></div>
+        <a class="btn btn-gold wa-link" data-msg="Olá, LaBella! Quero conhecer a linha premium." href="#" target="_blank" rel="noopener">Conhecer a linha premium</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÉCESSAIRE ============ -->
+<section class="sec nec" id="necessaire" aria-labelledby="necTitle">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Monte sua nécessaire</span>
+      <h2 class="h2" id="necTitle">Escolha, solte na bolsinha <em>e mande para a loja.</em></h2>
+      <p class="sub">Toque nos itens. Eles caem na sua nécessaire, e no fim um botão abre o WhatsApp da LaBella com a lista pronta.</p>
+    </div>
+    <div class="nec-grid">
+      <div>
+        <div class="filters" id="filters" role="group" aria-label="Filtrar por categoria"></div>
+        <div class="items" id="items"></div>
+        <p class="items-note">Lista ilustrativa por tipo de produto, a partir do Instagram da loja. Disponibilidade, marcas e valores são confirmados pelo WhatsApp. <span class="confirm">[CONFIRMAR] mix atual</span></p>
+      </div>
+      <aside class="bag-panel" aria-labelledby="bagTitle">
+        <h3 id="bagTitle">Minha nécessaire</h3>
+        <p class="muted" id="bagSummary" aria-live="polite">Vazia por enquanto.</p>
+        <div class="bag" id="bag" aria-hidden="true">
+          <div class="bag-back"></div>
+          <div class="bag-items" id="bagItems"></div>
+          <svg class="bag-front" viewBox="0 0 260 170" aria-hidden="true">
+            <defs>
+              <pattern id="glit" patternUnits="userSpaceOnUse" width="120" height="120"><image id="glitImg" href="" width="120" height="120"/></pattern>
+              <linearGradient id="shine" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#4B0F26" stop-opacity=".0"/><stop offset="1" stop-color="#4B0F26" stop-opacity=".45"/></linearGradient>
+              <linearGradient id="zip" x1="0" x2="1"><stop offset="0" stop-color="#E9B4A0"/><stop offset=".5" stop-color="#FFE3D4"/><stop offset="1" stop-color="#C98C74"/></linearGradient>
+            </defs>
+            <path d="M14 24 Q130 6 246 24 L232 140 Q228 162 204 164 L56 164 Q32 162 28 140 Z" fill="#E0566F"/>
+            <path d="M14 24 Q130 6 246 24 L232 140 Q228 162 204 164 L56 164 Q32 162 28 140 Z" fill="url(#glit)"/>
+            <path d="M14 24 Q130 6 246 24 L232 140 Q228 162 204 164 L56 164 Q32 162 28 140 Z" fill="url(#shine)"/>
+            <path d="M16 26 Q130 8 244 26" fill="none" stroke="url(#zip)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M16 26 Q130 8 244 26" fill="none" stroke="#7a3a3a" stroke-width="2" stroke-dasharray="2 3" opacity=".6"/>
+            <g transform="translate(206 20) rotate(12)"><rect x="-6" y="0" width="12" height="34" rx="6" fill="url(#zip)" stroke="#a86a58" stroke-width="1"/><circle cx="0" cy="26" r="3.2" fill="#4B0F26"/></g>
+            <path d="M118 92 q12 -14 24 0 q-12 16 -12 22 q0 -6 -12 -22z" fill="#fff" opacity=".9"/>
+          </svg>
+          <span class="bag-count" id="bagCount">0</span>
+        </div>
+        <ul class="bag-list" id="bagList"></ul>
+        <div class="bag-actions">
+          <a class="btn btn-wine" id="sendWa" href="#" target="_blank" rel="noopener" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+            Enviar minha lista no WhatsApp</a>
+          <button class="linkish" id="clearBag" type="button">Esvaziar nécessaire</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTÓRIA ============ -->
+<section class="sec historia" id="historia" aria-labelledby="histTitle">
+  <div class="wrap">
+    <div class="hist-grid">
+      <div class="reveal">
+        <span class="eyebrow">Nossa história</span>
+        <h2 class="sr" id="histTitle">Nossa história</h2>
+        <p class="big-quote">Amor, make e cuidado <span class="glitter-text">desde 2015.</span></p>
+        <p class="sub">A LaBella nasceu com uma ideia simples, que está no próprio logo: tudo para sua beleza, num só lugar, em Campo Redondo.</p>
+      </div>
+      <ol class="timeline reveal">
+        <li><div class="yr">2015</div><p>A LaBella abre as portas com makes e cosméticos.</p></li>
+        <li><div class="yr">Reinauguração <span class="confirm">[CONFIRMAR] ano</span></div><p>Loja renovada, como mostram os destaques do Instagram.</p></li>
+        <li><div class="yr">Hoje</div><p>Maquiagens, perfumaria, pincéis e skin care, com linha de preço fixo de R$ 10 e linha premium.</p></li>
+      </ol>
+    </div>
+    <div class="gallery" id="gallery" aria-label="Fotos da loja"></div>
+    <p class="credit">Fotos: Instagram <a href="https://www.instagram.com/lojalabellacr/" target="_blank" rel="noopener">@lojalabellacr</a>. Usadas só nesta demonstração. <span class="confirm">[CONFIRMAR] autorização de uso</span></p>
+  </div>
+</section>
+
+<!-- ============ COMO CHEGAR ============ -->
+<section class="sec chegar" id="chegar" aria-labelledby="chegTitle">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Como chegar</span>
+      <h2 class="h2" id="chegTitle">Venha ver <em>de pertinho.</em></h2>
+    </div>
+    <div class="map-card reveal">
+      <div class="map-info">
+        <address>Rua José Ivo de Souza, 83A<br>Campo Redondo - RN</address>
+        <dl>
+          <dt>Horário</dt><dd><span class="confirm">[CONFIRMAR] horário de funcionamento</span></dd>
+          <dt>WhatsApp</dt><dd>(84) 98719-0339 <span class="confirm">[CONFIRMAR]</span></dd>
+          <dt>Instagram</dt><dd><a href="https://www.instagram.com/lojalabellacr/" target="_blank" rel="noopener">@lojalabellacr</a></dd>
+        </dl>
+        <div class="cta">
+          <a class="btn btn-wine" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Jos%C3%A9%20Ivo%20de%20Souza%2C%2083A%2C%20Campo%20Redondo%20-%20RN" target="_blank" rel="noopener">Traçar rota</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Jos%C3%A9%20Ivo%20de%20Souza%2C%2083A%2C%20Campo%20Redondo%20-%20RN" target="_blank" rel="noopener">Abrir no Maps</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="Mapa: Rua José Ivo de Souza, 83A, Campo Redondo - RN" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Rua%20Jos%C3%A9%20Ivo%20de%20Souza%2C%2083A%2C%20Campo%20Redondo%20-%20RN&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="on-dark">
+  <div class="wrap">
+    <p class="script">Tudo para sua beleza</p>
+    <div class="foot-grid">
+      <div>
+        <h4>LaBella</h4>
+        <p>Makes e cosméticos desde 2015.<br>Maquiagens · Perfumaria · Pincéis · Skin Care</p>
+      </div>
+      <div>
+        <h4>Endereço</h4>
+        <p>Rua José Ivo de Souza, 83A<br>Campo Redondo - RN</p>
+      </div>
+      <div>
+        <h4>Fale com a loja</h4>
+        <p><a class="wa-link" data-msg="Olá, LaBella! Vim pelo site e queria tirar uma dúvida." href="#" target="_blank" rel="noopener">WhatsApp (84) 98719-0339</a> <span class="confirm">[CONFIRMAR]</span><br>
+        <a href="https://www.instagram.com/lojalabellacr/" target="_blank" rel="noopener">Instagram @lojalabellacr</a></p>
+      </div>
+    </div>
+    <div class="demo-note">
+      <b>Proposta de demonstração.</b> Esta página foi feita para apresentar uma ideia de site à LaBella e <b>não é o site oficial</b> da loja. Ela não aparece no Google.
+      Itens marcados com [CONFIRMAR] dependem de confirmação da loja. A lista da nécessaire é ilustrativa; não há preços, avaliações nem depoimentos inventados.
+      Proposta preparada por <span class="confirm">[SEU NOME]</span>.
+    </div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-label="Resumo da nécessaire">
+  <a class="mini-bag glitter-bg" id="miniBag" href="#necessaire" aria-label="Ver minha nécessaire">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c6-2 12-2 18 0l-1.5 10.5a2 2 0 0 1-2 1.5h-11a2 2 0 0 1-2-1.5z"/><path d="M3 8c6 1.6 12 1.6 18 0"/><path d="M17 6.5v3"/></svg>
+    <b id="miniCount">0</b>
+  </a>
+  <div class="txt"><b>Minha nécessaire</b><span id="stickyTxt">Toque nos produtos para montar</span></div>
+  <a class="btn btn-glitter glitter-bg" id="stickyBtn" href="#necessaire">Montar</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tip" id="tip" aria-hidden="true"></div>
+
+<!-- ================= UI ================= -->
+<script>
+(function(){
+'use strict';
+const WA = '5584987190339'; // [CONFIRMAR] número da loja
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+/* ---------- glitter textures (canvas) ---------- */
+function glitter(size, base, cols, hi){
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0,0,size,size);
+  const n = size*size/22;
+  for(let i=0;i<n;i++){
+    const x=Math.random()*size, y=Math.random()*size, s=1.2+Math.random()*3.2;
+    const r=Math.random();
+    g.fillStyle = r>.93 ? hi : cols[(Math.random()*cols.length)|0];
+    g.globalAlpha = .55+Math.random()*.45;
+    g.beginPath();
+    const k = 4+((Math.random()*3)|0), a0=Math.random()*6.28;
+    for(let j=0;j<k;j++){const a=a0+j/k*6.283, rr=s*(.6+Math.random()*.5); const px=x+Math.cos(a)*rr, py=y+Math.sin(a)*rr; j?g.lineTo(px,py):g.moveTo(px,py);}
+    g.closePath(); g.fill();
+    // wrap edges so the tile repeats
+    if(x<5||y<5||x>size-5||y>size-5){ g.save(); g.translate(x<5?size:(x>size-5?-size:0), y<5?size:(y>size-5?-size:0)); g.fill(); g.restore(); }
+  }
+  g.globalAlpha=1;
+  return c;
+}
+const gPink = glitter(220,'#D9486A',['#F07C95','#E0566F','#B92A4E','#FF9FB4','#C83A5C','#F9B4C3','#8E1C3B'],'#FFF4F6');
+const gGold = glitter(180,'#D9A184',['#F2C6A6','#E9B4A0','#C98C74','#FFE3D4','#B87760','#F7D7BF'],'#FFFFFF');
+const pinkURL = gPink.toDataURL('image/jpeg',.88), goldURL = gGold.toDataURL('image/jpeg',.88);
+document.documentElement.style.setProperty('--glitter-img', `url(${pinkURL})`);
+document.documentElement.style.setProperty('--gold-img', `url(${goldURL})`);
+$('#glitImg').setAttribute('href', pinkURL);
+window.LB = { glitterCanvas: gPink, reduce };
+
+/* ---------- WhatsApp links ---------- */
+const wa = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+$$('.wa-link').forEach(a => a.href = wa(a.dataset.msg || 'Olá, LaBella!'));
+
+/* ---------- header, menu ---------- */
+const head = $('#head');
+const menuBtn = $('#menuBtn');
+menuBtn.addEventListener('click', () => {
+  const open = document.body.classList.toggle('menu-open');
+  menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+});
+$$('#navMobile a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', false); }));
+
+/* ---------- icons ---------- */
+const P = {
+  lipstick:'<path d="M8.5 11h7v10h-7z"/><path d="M9.5 11V6.5L14.5 3.5V11"/><path d="M8.5 15h7"/>',
+  gloss:'<rect x="8.5" y="9" width="7" height="12.5" rx="3.5"/><path d="M10 9V2.5h4V9"/><path d="M12 12v6"/>',
+  pencil:'<path d="M4 20l1.8-5.6L15.6 4.6a2 2 0 0 1 2.8 0l1 1a2 2 0 0 1 0 2.8L9.6 18.2z"/><path d="M14 6.2l3.8 3.8"/>',
+  mascara:'<rect x="9.5" y="10" width="5" height="11.5" rx="2.2"/><path d="M12 10V2.5"/><path d="M10 3.6h4M9.6 5.6h4.8M10 7.6h4"/>',
+  lashes:'<path d="M3 12.5c4.6 4.2 13.4 4.2 18 0"/><path d="M5.8 15 4.2 18.6M8.8 16.3l-.8 3.9M12 16.8v4.2M15.2 16.3l.8 3.9M18.2 15l1.6 3.6"/>',
+  palette:'<rect x="3" y="6" width="18" height="12.5" rx="2.5"/><circle cx="8" cy="10.2" r="1.5"/><circle cx="12" cy="10.2" r="1.5"/><circle cx="16" cy="10.2" r="1.5"/><circle cx="8" cy="14.5" r="1.5"/><circle cx="12" cy="14.5" r="1.5"/><circle cx="16" cy="14.5" r="1.5"/>',
+  tube:'<path d="M8 3h8l-1.2 13.5H9.2z"/><rect x="9.3" y="16.5" width="5.4" height="5" rx="1.2"/><path d="M8.6 7.5h6.8"/>',
+  compact:'<circle cx="12" cy="13.5" r="7.5"/><circle cx="12" cy="13.5" r="4.2"/><path d="M6.2 8.2 9 4.5h6l2.8 3.7"/>',
+  perfume:'<rect x="5" y="9.5" width="14" height="12" rx="3.5"/><path d="M10 9.5V6.5h4v3"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9 14.5h6"/>',
+  splash:'<rect x="7.5" y="8" width="9" height="13.5" rx="2.5"/><path d="M10 8V4.5h4V8"/><path d="M17.5 3.5l2-1M17.5 5.5h2.6M17.5 7.5l2 1"/>',
+  pump:'<rect x="7" y="10" width="10" height="11.5" rx="2.8"/><path d="M10 10V7.2h4V10"/><path d="M12 7.2V4h5"/><path d="M9.5 15h5"/>',
+  brushkit:'<path d="M6 21v-9M12 21V9M18 21v-9"/><path d="M4.4 12c0-3.3 1.6-5.6 1.6-5.6S7.6 8.7 7.6 12zM10.4 9c0-3.3 1.6-5.6 1.6-5.6s1.6 2.3 1.6 5.6zM16.4 12c0-3.3 1.6-5.6 1.6-5.6s1.6 2.3 1.6 5.6z"/>',
+  brush:'<path d="M12 22v-9"/><path d="M9.3 13h5.4"/><path d="M9.3 13c-1.2-4.3.8-8.5 2.7-10 1.9 1.5 3.9 5.7 2.7 10"/>',
+  sponge:'<path d="M12 2.8c3.9 0 6.3 6.3 6.3 11.2a6.3 6.3 0 0 1-12.6 0c0-4.9 2.4-11.2 6.3-11.2z"/><path d="M9 14.5c.6 1.6 1.7 2.4 3 2.4"/>',
+  jar:'<rect x="4.5" y="10" width="15" height="10.5" rx="3"/><rect x="5.5" y="5.5" width="13" height="4.5" rx="1.5"/><path d="M9 15h6"/>',
+  cleanser:'<path d="M9 2.5h6v4l2.2 3.2V21.5H6.8V9.7L9 6.5z"/><path d="M6.8 14h10.4"/>',
+  dropper:'<rect x="10" y="2.5" width="4" height="4.5" rx="1.5"/><path d="M8.8 7h6.4v1.8l-1 1.2V20a2.2 2.2 0 0 1-4.4 0V10l-1-1.2z"/><path d="M12 13.5v3"/>',
+  bag:'<path d="M3 8c6-2 12-2 18 0l-1.5 10.5a2 2 0 0 1-2 1.5h-11a2 2 0 0 1-2-1.5z"/><path d="M3 8c6 1.6 12 1.6 18 0"/>'
+};
+const svg = (k, sw=1.6) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+
+/* ---------- data (sem preços) ---------- */
+const CATS = [
+  {id:'mq', name:'Maquiagens', icon:'lipstick', desc:'Batons, gloss, bases, paletas, máscaras e cílios para o dia a dia e para a festa.'},
+  {id:'pf', name:'Perfumaria', icon:'perfume', desc:'Fragrâncias e cuidados perfumados para levar o seu cheiro por onde for.'},
+  {id:'pc', name:'Pincéis', icon:'brushkit', desc:'Pincéis e acessórios para aplicar, esfumar e finalizar a make.'},
+  {id:'sk', name:'Skin Care', icon:'dropper', desc:'Limpeza, hidratação e cuidado com a pele, do rosto ao corpo.'}
+];
+const ITEMS = [
+  {id:'batom', name:'Batom líquido matte', cat:'mq', icon:'lipstick'},
+  {id:'gloss', name:'Lip gloss', cat:'mq', icon:'gloss'},
+  {id:'lapis', name:'Lápis de boca', cat:'mq', icon:'pencil'},
+  {id:'mascara', name:'Máscara de cílios', cat:'mq', icon:'mascara'},
+  {id:'cilios', name:'Cílios postiços', cat:'mq', icon:'lashes'},
+  {id:'paleta', name:'Paleta de sombras', cat:'mq', icon:'palette'},
+  {id:'base', name:'Base líquida', cat:'mq', icon:'tube'},
+  {id:'contorno', name:'Contorno compacto', cat:'mq', icon:'compact'},
+  {id:'perfume', name:'Perfume', cat:'pf', icon:'perfume'},
+  {id:'splash', name:'Body splash', cat:'pf', icon:'splash'},
+  {id:'kitpinceis', name:'Kit de pincéis', cat:'pc', icon:'brushkit'},
+  {id:'pincelbase', name:'Pincel de base', cat:'pc', icon:'brush'},
+  {id:'esponja', name:'Esponja de maquiagem', cat:'pc', icon:'sponge'},
+  {id:'hidratante', name:'Hidratante facial', cat:'sk', icon:'jar'},
+  {id:'sabonete', name:'Sabonete facial', cat:'sk', icon:'cleanser'},
+  {id:'serum', name:'Sérum facial', cat:'sk', icon:'dropper'},
+  {id:'gelcorpo', name:'Gel hidratante corporal', cat:'sk', icon:'pump'}
+];
+const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const catName = id => CATS.find(c => c.id === id).name;
+
+/* ---------- vitrine giratória ---------- */
+const ring = $('#ring'), stage = $('#stage'), dots = $('#dots'), live = $('#vitLive');
+const FACES = 8, STEP = 360 / FACES;
+const faces = [];
+for(let i=0;i<FACES;i++){
+  const c = CATS[i % 4];
+  const f = document.createElement('article');
+  f.className = 'face';
+  f.innerHTML = `<div class="disc glitter-bg">${svg(c.icon,1.4)}</div><h3>${c.name}</h3><p>${c.desc}</p>
+    <div class="chips">${ITEMS.filter(x=>x.cat===c.id).slice(0,3).map(x=>`<span class="chip">${x.name}</span>`).join('')}</div>
+    <button class="btn btn-wine" type="button" data-cat="${c.id}" tabindex="-1">Ver na nécessaire</button>`;
+  ring.appendChild(f); faces.push(f);
+}
+CATS.forEach((c,i) => { const b = document.createElement('button'); b.type='button'; b.textContent=c.name; b.addEventListener('click',()=>goTo(i)); dots.appendChild(b); });
+let R = 360, angle = 0, target = 0, dragging = false, startX = 0, startA = 0, lastX = 0, vel = 0, moved = false, lastInteract = 0, vitVisible = false, curIdx = -1;
+function layoutRing(){
+  const w = faces[0].offsetWidth;
+  R = Math.round(w / 2 / Math.tan(Math.PI / FACES)) + 14;
+  faces.forEach((f,i) => f.style.transform = `rotateY(${i*STEP}deg) translateZ(${R}px)`);
+}
+function goTo(catIdx){
+  // nearest face showing that category
+  const cur = Math.round(-target / STEP);
+  let best = null;
+  for(let k=cur-4;k<=cur+4;k++){ if(((k%4)+4)%4===catIdx && (best===null || Math.abs(k-cur)<Math.abs(best-cur))) best=k; }
+  target = -best * STEP; lastInteract = performance.now();
+}
+function step(d){ target = (Math.round(target/STEP) - d) * STEP; lastInteract = performance.now(); }
+$('#vitPrev').addEventListener('click', () => step(-1));
+$('#vitNext').addEventListener('click', () => step(1));
+stage.addEventListener('keydown', e => { if(e.key==='ArrowRight'){step(1);e.preventDefault();} if(e.key==='ArrowLeft'){step(-1);e.preventDefault();} });
+stage.addEventListener('pointerdown', e => { if(e.button!==0) return; dragging=true; moved=false; startX=lastX=e.clientX; startA=angle; vel=0; lastInteract=performance.now(); });
+window.addEventListener('pointermove', e => {
+  if(!dragging) return;
+  const dx = e.clientX - startX;
+  if(!moved && Math.abs(dx) > 6){ moved = true; stage.classList.add('grabbing'); try{ stage.setPointerCapture(e.pointerId); }catch(_){} }
+  if(moved){ angle = startA + dx * .32; target = angle; vel = (e.clientX - lastX) * .32; lastX = e.clientX; }
+});
+const endDrag = () => { if(!dragging) return; dragging=false; stage.classList.remove('grabbing'); if(moved){ target = Math.round((angle + vel*6)/STEP)*STEP; } lastInteract=performance.now(); };
+window.addEventListener('pointerup', endDrag); window.addEventListener('pointercancel', endDrag);
+stage.addEventListener('click', e => {
+  if(moved){ e.preventDefault(); e.stopPropagation(); return; }
+  const b = e.target.closest('button[data-cat]');
+  if(b){ setFilter(CATS[curIdx].id); $('#necessaire').scrollIntoView({behavior: reduce?'auto':'smooth'}); }
+}, true);
+new IntersectionObserver(es => es.forEach(en => vitVisible = en.isIntersecting), {threshold:.2}).observe(stage);
+function vitLoop(now){
+  requestAnimationFrame(vitLoop);
+  if(!vitVisible && curIdx !== -1) return;
+  if(!dragging && !reduce && vitVisible && now - lastInteract > 4200){ target -= STEP; lastInteract = now; }
+  if(!dragging) angle += (target - angle) * (reduce ? 1 : .09);
+  ring.style.transform = `translateZ(${-R}px) rotateY(${angle}deg)`;
+  faces.forEach((f,i) => {
+    let rel = ((i*STEP + angle) % 360 + 540) % 360 - 180;
+    const v = Math.max(0, 1 - Math.abs(rel)/100);
+    f.style.setProperty('--vis', (.28 + .72*v).toFixed(3));
+    const front = Math.abs(rel) < STEP/2;
+    const b = f.querySelector('button'); b.tabIndex = front ? 0 : -1;
+    f.setAttribute('aria-hidden', !front);
+  });
+  const idx = ((Math.round(-angle / STEP) % FACES) + FACES) % FACES % 4;
+  if(idx !== curIdx){ curIdx = idx; $$('button', dots).forEach((b,i)=>b.setAttribute('aria-current', i===idx)); live.textContent = `Na vitrine: ${CATS[idx].name}`; }
+}
+layoutRing(); requestAnimationFrame(vitLoop);
+addEventListener('resize', layoutRing);
+
+/* ---------- nécessaire ---------- */
+const itemsEl = $('#items'), filtersEl = $('#filters'), bagItems = $('#bagItems'), bagEl = $('#bag');
+let filter = 'all';
+let state = {};
+try{ state = JSON.parse(localStorage.getItem('labella-necessaire')||'{}') || {}; }catch(_){ state = {}; }
+Object.keys(state).forEach(k => { if(!byId[k] || !(state[k]>0)) delete state[k]; });
+const save = () => { try{ localStorage.setItem('labella-necessaire', JSON.stringify(state)); }catch(_){} };
+const total = () => Object.values(state).reduce((a,b)=>a+b,0);
+
+[{id:'all',name:'Todos'}, ...CATS].forEach(c => {
+  const b = document.createElement('button'); b.type='button'; b.textContent=c.name; b.dataset.f=c.id;
+  b.addEventListener('click', () => setFilter(c.id)); filtersEl.appendChild(b);
+});
+function setFilter(f){ filter=f; $$('button',filtersEl).forEach(b=>b.setAttribute('aria-pressed', b.dataset.f===f)); renderItems(); }
+function renderItems(){
+  itemsEl.innerHTML = '';
+  ITEMS.filter(i => filter==='all' || i.cat===filter).forEach(i => {
+    const b = document.createElement('button'); b.type='button'; b.className='item'+(state[i.id]?' has':''); b.dataset.id=i.id;
+    b.setAttribute('aria-label', `Adicionar ${i.name} à nécessaire`);
+    b.innerHTML = `<span class="ic glitter-bg">${svg(i.icon)}</span><b>${i.name}</b><small>${catName(i.cat)}</small>
+      <span class="qty">${state[i.id]||0}</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>`;
+    b.addEventListener('click', () => { const r = b.querySelector('.ic').getBoundingClientRect(); addItem(i.id, {x:r.left+r.width/2, y:r.top+r.height/2}); });
+    itemsEl.appendChild(b);
+  });
+}
+function placeBagIcon(el, n){
+  const cols = 5, i = n % 15, row = Math.floor(i/cols), col = i % cols;
+  const w = 192 - 46;
+  const x = (col/(cols-1))*w + (Math.sin(n*12.9)*8);
+  const y = 74 - row*12 + Math.cos(n*7.7)*5;
+  el.style.left = Math.max(0, Math.min(w, x)) + 'px'; el.style.top = y + 'px';
+  el.style.rotate = (Math.sin(n*3.3)*35) + 'deg';
+}
+function renderBag(animateLast){
+  const list = $('#bagList'); list.innerHTML = '';
+  const ids = Object.keys(state);
+  if(!ids.length){ list.innerHTML = '<li class="bag-empty" style="justify-content:center;border:0">Toque em um item ou num produto lá em cima.</li>'; }
+  ids.forEach(id => {
+    const it = byId[id], li = document.createElement('li');
+    li.innerHTML = `<span class="mini glitter-bg">${svg(it.icon,1.8)}</span><span>${it.name}</span>
+      <span class="stepper"><button type="button" aria-label="Tirar um ${it.name}">−</button><output aria-label="Quantidade">${state[id]}</output><button type="button" aria-label="Pôr mais um ${it.name}">+</button></span>`;
+    const [minus, plus] = li.querySelectorAll('button');
+    minus.addEventListener('click', () => { state[id]--; if(state[id]<=0) delete state[id]; changed(false); });
+    plus.addEventListener('click', () => { state[id]++; changed(true, id); });
+    list.appendChild(li);
+  });
+  // bag icons (máx. 15)
+  const flat = []; ids.forEach(id => { for(let k=0;k<state[id];k++) flat.push(id); });
+  const shown = flat.slice(-15);
+  bagItems.innerHTML = '';
+  shown.forEach((id,n) => {
+    const d = document.createElement('span'); d.className='bi glitter-bg'; d.innerHTML = svg(byId[id].icon,1.8);
+    placeBagIcon(d, n);
+    if(animateLast && n === shown.length-1 && !reduce) d.classList.add('drop');
+    bagItems.appendChild(d);
+  });
+  const t = total();
+  $('#bagCount').textContent = t; $('#miniCount').textContent = t;
+  $('#bagSummary').textContent = t ? `${t} ${t>1?'itens':'item'} na bolsinha.` : 'Vazia por enquanto.';
+  $('#stickyTxt').textContent = t ? `${t} ${t>1?'itens escolhidos':'item escolhido'}` : 'Toque nos produtos para montar';
+  const send = $('#sendWa'), sb = $('#stickyBtn');
+  if(t){
+    const lines = ids.map(id => `• ${state[id]}x ${byId[id].name}`).join('\n');
+    const msg = `Olá, LaBella! 💖 Montei minha nécessaire pelo site:\n\n${lines}\n\nPode me passar a disponibilidade e os valores?`;
+    send.href = wa(msg); send.removeAttribute('aria-disabled');
+    sb.href = wa(msg); sb.textContent = 'Enviar'; sb.target = '_blank'; sb.rel='noopener';
+  } else {
+    send.href = '#'; send.setAttribute('aria-disabled','true');
+    sb.href = '#necessaire'; sb.textContent = 'Montar'; sb.removeAttribute('target');
+  }
+  $$('.item', itemsEl).forEach(b => { const q = state[b.dataset.id]||0; b.classList.toggle('has', q>0); b.querySelector('.qty').textContent = q; });
+  updateSticky();
+}
+function changed(anim, id){ save(); renderBag(anim); if(anim) bump(); }
+function bump(){
+  ['#bagCount','#miniBag'].forEach(s => { const e=$(s); e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); });
+  bagEl.classList.remove('wobble'); void bagEl.offsetWidth; bagEl.classList.add('wobble');
+}
+$('#clearBag').addEventListener('click', () => { state = {}; changed(false); toast('Nécessaire vazia.'); });
+
+/* fly animation */
+let necVisible = false;
+new IntersectionObserver(es => es.forEach(en => { necVisible = en.isIntersecting; updateSticky(); }), {threshold:.25}).observe($('#bag'));
+function addItem(id, from){
+  const it = byId[id]; if(!it) return;
+  forceSticky = true; updateSticky();
+  const tgtEl = necVisible ? $('#bag') : $('#miniBag');
+  const r = tgtEl.getBoundingClientRect();
+  const tx = r.left + r.width/2, ty = necVisible ? r.top + r.height*0.32 : r.top + r.height/2;
+  const done = () => { state[id] = (state[id]||0) + 1; changed(true, id); sparkle(tx, ty); };
+  toast(`✦ ${it.name} foi para a sua nécessaire`);
+  if(reduce || !from){ done(); return; }
+  const fl = document.createElement('div'); fl.className = 'flyer';
+  fl.innerHTML = `<div class="in glitter-bg">${svg(it.icon,1.8)}</div>`;
+  document.body.appendChild(fl);
+  const dur = 780, x0 = from.x-26, y0 = from.y-26, x1 = tx-26, y1 = ty-26;
+  const peak = Math.min(y0, y1) - 140;
+  fl.animate([{transform:`translateX(${x0}px)`},{transform:`translateX(${x1}px)`}], {duration:dur, easing:'cubic-bezier(.3,0,.5,1)', fill:'forwards'});
+  const inner = fl.firstElementChild;
+  const a = inner.animate([
+    {transform:`translateY(${y0}px) scale(1) rotate(0)`},
+    {transform:`translateY(${peak}px) scale(1.15) rotate(160deg)`, offset:.4, easing:'cubic-bezier(.5,0,.9,.6)'},
+    {transform:`translateY(${y1}px) scale(.45) rotate(380deg)`}
+  ], {duration:dur, easing:'cubic-bezier(.2,.6,.4,1)', fill:'forwards'});
+  a.onfinish = () => { fl.remove(); done(); };
+}
+function sparkle(x, y){
+  if(reduce) return;
+  for(let i=0;i<14;i++){
+    const s = document.createElement('i'); s.className='spark';
+    const ang = Math.random()*6.28, d = 30+Math.random()*50, sz = 6+Math.random()*10;
+    s.style.left = (x-sz/2)+'px'; s.style.top = (y-sz/2)+'px'; s.style.width = s.style.height = sz+'px';
+    s.style.background = ['#fff','#FFB9C8','#E0566F','#FFE3D4'][i%4];
+    document.body.appendChild(s);
+    s.animate([{transform:'translate(0,0) scale(1) rotate(0)',opacity:1},{transform:`translate(${Math.cos(ang)*d}px,${Math.sin(ang)*d}px) scale(0) rotate(180deg)`,opacity:0}],{duration:600+Math.random()*300,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove();
+  }
+}
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2200); }
+
+/* sticky bar */
+let forceSticky = false, pastHero = false;
+const sticky = $('#sticky');
+function updateSticky(){ sticky.classList.toggle('show', (pastHero || forceSticky || total()>0) && !necVisible && !document.body.classList.contains('menu-open')); }
+addEventListener('scroll', () => {
+  pastHero = scrollY > innerHeight*.6;
+  head.classList.toggle('scrolled', scrollY > 30);
+  updateSticky();
+}, {passive:true});
+
+/* ---------- gallery ---------- */
+const PHOTOS = [['gloss-labios','Lip gloss'],['batom-matte','Batom líquido matte'],['paleta-sombras','Paleta de sombras'],['mascara-cilios','Máscara de cílios'],
+  ['base-liquida','Base líquida'],['contorno','Contorno compacto'],['gel-corporal','Gel hidratante corporal'],['cilios-tufos','Cílios em tufos']];
+$('#gallery').innerHTML = PHOTOS.map(([f,c]) => `<figure><img src="assets/foto-${f}.jpg" alt="${c} na vitrine da LaBella" loading="lazy" width="347" height="463"><figcaption>${c}</figcaption></figure>`).join('');
+
+/* ---------- reveal + tilt ---------- */
+const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12});
+$$('.reveal').forEach(el => io.observe(el));
+if(matchMedia('(hover:hover)').matches && !reduce){
+  $$('[data-tilt]').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(), px = (e.clientX-r.left)/r.width, py = (e.clientY-r.top)/r.height;
+      card.style.setProperty('--ry', ((px-.5)*10)+'deg'); card.style.setProperty('--rx', ((.5-py)*8)+'deg');
+      card.style.setProperty('--mx', (px*100)+'%'); card.style.setProperty('--my', (py*100)+'%');
+    });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--ry','0deg'); card.style.setProperty('--rx','0deg'); });
+  });
+}
+
+setFilter('all'); renderBag(false);
+window.LB.addItem = addItem; window.LB.sparkle = sparkle; window.LB.byId = byId;
+})();
+</script>
+
+<!-- ================= CENA 3D ================= -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
+<script defer>
+(function(){
+'use strict';
+function start(){
+  if(!window.THREE){ return; }
+  try{ init(); }catch(err){ console.warn('Cena 3D indisponível:', err); document.documentElement.classList.remove('webgl-on'); }
+}
+window.addEventListener('DOMContentLoaded', start);
+
+function init(){
+const T = THREE;
+T.ColorManagement.legacyMode = false;
+const canvas = document.getElementById('scene');
+const hero = document.getElementById('hero');
+const reduce = window.LB.reduce;
+const isTouch = matchMedia('(hover: none)').matches;
+const small = Math.min(innerWidth, innerHeight) < 700;
+
+let renderer;
+try{ renderer = new T.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'}); }
+catch(e){ console.warn('WebGL indisponível'); return; }
+document.documentElement.classList.add('webgl-on');
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2));
+renderer.outputEncoding = T.sRGBEncoding;
+renderer.toneMapping = T.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.physicallyCorrectLights = true;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+renderer.setClearColor(0x000000, 0);
+
+const scene = new T.Scene();
+scene.fog = new T.Fog(0xF9DDE2, 12, 30);
+const camera = new T.PerspectiveCamera(34, 1, .1, 100);
+camera.position.set(0, 0, 10);
+
+/* ---------- helpers: canvas textures ---------- */
+function cnv(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return [c, c.getContext('2d')]; }
+function heightToNormal(src, strength){
+  const w=src.width, h=src.height, d=src.getContext('2d').getImageData(0,0,w,h).data;
+  const [c,g]=cnv(w,h), out=g.createImageData(w,h), o=out.data;
+  const H=(x,y)=>d[(((y+h)%h)*w+((x+w)%w))*4]/255;
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+    const dx=(H(x+1,y)-H(x-1,y))*strength, dy=(H(x,y+1)-H(x,y-1))*strength;
+    let nx=-dx, ny=-dy, nz=1; const l=Math.hypot(nx,ny,nz); nx/=l; ny/=l; nz/=l;
+    const i=(y*w+x)*4; o[i]=(nx*.5+.5)*255; o[i+1]=(ny*.5+.5)*255; o[i+2]=(nz*.5+.5)*255; o[i+3]=255;
+  }
+  g.putImageData(out,0,0); return c;
+}
+function tex(c, srgb, rx=1, ry=1){ const t=new T.CanvasTexture(c); t.wrapS=t.wrapT=T.RepeatWrapping; t.repeat.set(rx,ry); if(srgb) t.encoding=T.sRGBEncoding; t.anisotropy=4; return t; }
+// bristle / brush streaks (along x)
+function streakHeight(w,h,n,vertical){
+  const [c,g]=cnv(w,h); g.fillStyle='#808080'; g.fillRect(0,0,w,h);
+  for(let i=0;i<n;i++){
+    const v=60+Math.random()*150|0; g.strokeStyle=`rgba(${v},${v},${v},${.25+Math.random()*.5})`; g.lineWidth=.6+Math.random()*2.2;
+    g.beginPath();
+    if(!vertical){ const y=Math.random()*h; g.moveTo(-10,y); for(let x=0;x<=w+10;x+=32) g.lineTo(x, y+Math.sin(x*.02+i)*1.5); }
+    else { const x=Math.random()*w; g.moveTo(x,-10); for(let y=0;y<=h+10;y+=32) g.lineTo(x+Math.sin(y*.03+i)*1.2, y); }
+    g.stroke();
+  }
+  return c;
+}
+function noiseCanvas(w, lo, hi){
+  const [c,g]=cnv(w,w); g.fillStyle=`rgb(${lo},${lo},${lo})`; g.fillRect(0,0,w,w);
+  for(let i=0;i<220;i++){ const v=lo+Math.random()*(hi-lo)|0; g.fillStyle=`rgba(${v},${v},${v},.35)`; g.beginPath(); g.arc(Math.random()*w,Math.random()*w,4+Math.random()*28,0,7); g.fill(); }
+  return c;
+}
+const rough = tex(noiseCanvas(256, 50, 120), false, 2, 2);
+const ribbonNormal = tex(heightToNormal(streakHeight(512,128,320,false), 3.2), false, 5, 1);
+const bristleNormal = tex(heightToNormal(streakHeight(256,256,220,true), 2.5), false, 3, 1);
+const glitterMap = tex(window.LB.glitterCanvas, true, 7, 1.4);
+// embossed powder: heart + rings
+const [pc, pg] = cnv(256,256);
+pg.fillStyle='#777'; pg.fillRect(0,0,256,256);
+pg.strokeStyle='#aaa'; for(let r=20;r<128;r+=14){ pg.lineWidth=3; pg.beginPath(); pg.arc(128,128,r,0,7); pg.stroke(); }
+pg.fillStyle='#ccc'; pg.beginPath(); pg.moveTo(128,170); pg.bezierCurveTo(60,120,90,70,128,100); pg.bezierCurveTo(166,70,196,120,128,170); pg.fill();
+const powderNormal = tex(heightToNormal(pc, 4), false);
+
+/* ---------- environment (painted studio) ---------- */
+(function(){
+  const [c,g]=cnv(1024,512);
+  const gr=g.createLinearGradient(0,0,0,512);
+  gr.addColorStop(0,'#FFF8F9'); gr.addColorStop(.45,'#F9D3DA'); gr.addColorStop(.6,'#E8A2B2'); gr.addColorStop(.8,'#8E2C4C'); gr.addColorStop(1,'#3A0A1E');
+  g.fillStyle=gr; g.fillRect(0,0,1024,512);
+  g.filter='blur(10px)';
+  g.fillStyle='#ffffff'; g.fillRect(120,90,190,120); g.fillRect(640,70,240,90); g.fillRect(470,40,36,230);
+  g.fillStyle='#FFE6CF'; g.beginPath(); g.arc(780,140,46,0,7); g.fill();
+  g.fillStyle='#5B1230'; g.fillRect(880,180,120,160); g.fillRect(20,220,90,120);
+  g.filter='none';
+  const t = new T.CanvasTexture(c); t.mapping = T.EquirectangularReflectionMapping; t.encoding = T.sRGBEncoding;
+  const pm = new T.PMREMGenerator(renderer);
+  scene.environment = pm.fromEquirectangular(t).texture;
+  t.dispose(); pm.dispose();
+})();
+
+/* ---------- lights ---------- */
+const key = new T.DirectionalLight(0xffd9c0, 2.6); key.position.set(5,6,7);
+key.castShadow = true; key.shadow.mapSize.set(small?1024:2048, small?1024:2048);
+Object.assign(key.shadow.camera, {left:-7,right:7,top:6,bottom:-6,near:1,far:30});
+key.shadow.bias = -.0005; key.shadow.normalBias = .02; key.shadow.radius = 6;
+const fill = new T.DirectionalLight(0xb9ccff, .7); fill.position.set(-7,1,4);
+const rim = new T.DirectionalLight(0xffb0c4, 3.2); rim.position.set(-3,5,-7);
+scene.add(key, fill, rim);
+
+const root = new T.Group(); scene.add(root);
+
+/* ---------- glitter brushstroke ---------- */
+const curve = new T.CatmullRomCurve3([
+  new T.Vector3(-3.9,-1.15,0), new T.Vector3(-2.3,-.3,.35), new T.Vector3(-.6,.1,0),
+  new T.Vector3(1.1,.45,-.25), new T.Vector3(2.6,.3,.1), new T.Vector3(3.9,.85,-.15)
+], false, 'catmullrom', .5);
+const hash = n => { const s=Math.sin(n*127.1)*43758.5453; return s-Math.floor(s); };
+const vnoise = x => { const i=Math.floor(x), f=x-i, u=f*f*(3-2*f); return hash(i)*(1-u)+hash(i+1)*u; };
+const widthAt = u => 1.25*(.5+.5*Math.sin(Math.PI*Math.pow(u,.7))) * (1 - .55*Math.max(0,(u-.82)/.18)) + .12;
+const tmp = new T.Vector3(), tan = new T.Vector3();
+function surf(u, v, lift=0, out=new T.Vector3()){
+  curve.getPointAt(u, out); curve.getTangentAt(u, tan);
+  const sx=-tan.y, sy=tan.x, sl=Math.hypot(sx,sy);
+  const edge = Math.pow(Math.abs(v)*2, 3);
+  const rag = 1 + edge*(.22*(vnoise(u*38 + (v>0?11:0))-.5)*2 + .12*(vnoise(u*90+(v>0?3:7))-.5));
+  const w = widthAt(u)*rag;
+  const twist = Math.sin(u*3.2+.4)*.35;
+  const bulge = .14*(1-4*v*v)*widthAt(u) + .015*Math.sin(v*70 + vnoise(u*6)*6);
+  out.x += sx/sl*v*w; out.y += sy/sl*v*w;
+  out.z += bulge + v*w*twist + lift;
+  return out;
+}
+const SU = small?160:240, SV = small?20:30;
+const pos = new Float32Array((SU+1)*(SV+1)*3), uv = new Float32Array((SU+1)*(SV+1)*2), idx = [];
+for(let i=0;i<=SU;i++) for(let j=0;j<=SV;j++){
+  const u=i/SU, v=j/SV-.5, k=i*(SV+1)+j;
+  surf(u,v,0,tmp); pos[k*3]=tmp.x; pos[k*3+1]=tmp.y; pos[k*3+2]=tmp.z; uv[k*2]=u; uv[k*2+1]=j/SV;
+}
+for(let i=0;i<SU;i++) for(let j=0;j<SV;j++){ const a=i*(SV+1)+j, b=a+SV+1; idx.push(a,b,a+1, b,b+1,a+1); }
+const rg = new T.BufferGeometry();
+rg.setAttribute('position', new T.BufferAttribute(pos,3)); rg.setAttribute('uv', new T.BufferAttribute(uv,2)); rg.setIndex(idx); rg.computeVertexNormals();
+const ribbonMat = new T.MeshPhysicalMaterial({
+  color:0xffffff, map:glitterMap, metalness:.45, roughness:.55, roughnessMap:rough, normalMap:ribbonNormal, normalScale:new T.Vector2(.55,.55),
+  clearcoat:1, clearcoatRoughness:.14, sheen:1, sheenColor:new T.Color('#FFC2D1'), sheenRoughness:.35, envMapIntensity:1.25, side:T.DoubleSide
+});
+const ribbon = new T.Mesh(rg, ribbonMat); ribbon.receiveShadow = true; ribbon.castShadow = true;
+root.add(ribbon);
+const TOTAL_IDX = idx.length, PER_ROW = SV*6;
+
+/* sparkle points over the stroke */
+const NP = small ? 5200 : 11000;
+const pPos = new Float32Array(NP*3), pRnd = new Float32Array(NP*4);
+for(let i=0;i<NP;i++){
+  const u = Math.pow(Math.random(), .95);
+  let v = (Math.random()-.5);
+  if(Math.random()<.08) v *= 1.6; // respingos fora da borda
+  surf(u, v*.98, .03+Math.random()*.06, tmp);
+  if(Math.abs(v)>.5){ tmp.x += (Math.random()-.5)*.25; tmp.y += (Math.random()-.5)*.25; }
+  pPos.set([tmp.x,tmp.y,tmp.z], i*3);
+  pRnd.set([Math.random(), Math.random(), Math.random(), u], i*4);
+}
+const sparkUniforms = { uTime:{value:0}, uProgress:{value:reduce?1.1:0}, uPR:{value:renderer.getPixelRatio()}, uSize:{value:small?1.9:1.6} };
+const sparkVS = `
+uniform float uTime, uProgress, uPR, uSize;
+attribute vec4 aRnd;
+varying float vA; varying vec3 vC; varying float vStar;
+void main(){
+  float show = 1.0 - smoothstep(uProgress-0.05, uProgress, aRnd.w);
+  float tw = pow(0.5+0.5*sin(uTime*(1.2+aRnd.x*5.0)+aRnd.y*60.0), 7.0);
+  float band = exp(-pow((aRnd.w - fract(uTime*0.085)*1.3 + 0.15)*8.0, 2.0));
+  vec4 mv = modelViewMatrix*vec4(position,1.0);
+  float s = uSize*(0.35+aRnd.z*0.9)*(1.0 + tw*1.6 + band*1.1);
+  gl_PointSize = s*uPR*(10.0/-mv.z);
+  gl_Position = projectionMatrix*mv;
+  vA = show*(0.25 + 0.75*max(tw, band*0.7));
+  vC = mix(vec3(1.0,0.42,0.58), vec3(1.0,0.86,0.9), aRnd.x);
+  if(aRnd.y>0.86) vC = vec3(1.0,0.93,0.82);
+  vStar = smoothstep(0.55, 0.95, tw + band*0.5);
+}`;
+const sparkFS = `
+varying float vA; varying vec3 vC; varying float vStar;
+void main(){
+  vec2 c = gl_PointCoord-0.5; float d = length(c);
+  float core = pow(smoothstep(0.5,0.0,d), 3.0);
+  float cr = (max(0.0,1.0-abs(c.x)*16.0)*smoothstep(0.5,0.0,abs(c.y)) + max(0.0,1.0-abs(c.y)*16.0)*smoothstep(0.5,0.0,abs(c.x)));
+  float a = (core + cr*vStar)*vA;
+  if(a<0.01) discard;
+  gl_FragColor = vec4(vC*a, a);
+}`;
+const spG = new T.BufferGeometry();
+spG.setAttribute('position', new T.BufferAttribute(pPos,3)); spG.setAttribute('aRnd', new T.BufferAttribute(pRnd,4));
+const sparks = new T.Points(spG, new T.ShaderMaterial({uniforms:sparkUniforms, vertexShader:sparkVS, fragmentShader:sparkFS, transparent:true, depthWrite:false, blending:T.AdditiveBlending}));
+root.add(sparks);
+
+/* floating dust */
+const ND = small?160:320, dPos = new Float32Array(ND*3), dRnd = new Float32Array(ND*4);
+for(let i=0;i<ND;i++){ dPos.set([(Math.random()-.5)*14,(Math.random()-.5)*9,(Math.random()-.5)*8-1], i*3); dRnd.set([Math.random(),Math.random(),Math.random()*.7,0], i*4); }
+const dG = new T.BufferGeometry(); dG.setAttribute('position', new T.BufferAttribute(dPos,3)); dG.setAttribute('aRnd', new T.BufferAttribute(dRnd,4));
+const dustU = { uTime:sparkUniforms.uTime, uProgress:{value:2}, uPR:sparkUniforms.uPR, uSize:{value:2.2} };
+const dust = new T.Points(dG, new T.ShaderMaterial({uniforms:dustU, vertexShader:sparkVS.replace('vec4 mv = modelViewMatrix*vec4(position,1.0);','vec3 p = position; p.y = mod(p.y + uTime*(0.05+aRnd.x*0.12) + 4.5, 9.0) - 4.5; p.x += sin(uTime*0.3+aRnd.y*30.0)*0.15; vec4 mv = modelViewMatrix*vec4(p,1.0);'), fragmentShader:sparkFS, transparent:true, depthWrite:false, blending:T.AdditiveBlending}));
+scene.add(dust);
+
+/* burst pool */
+const NB = 700, bPos = new Float32Array(NB*3), bVel = new Float32Array(NB*3), bLife = new Float32Array(NB), bSeed = new Float32Array(NB);
+for(let i=0;i<NB;i++){ bSeed[i]=Math.random(); bPos[i*3+1] = 999; }
+const bG = new T.BufferGeometry(); bG.setAttribute('position', new T.BufferAttribute(bPos,3)); bG.setAttribute('aLife', new T.BufferAttribute(bLife,1)); bG.setAttribute('aSeed', new T.BufferAttribute(bSeed,1));
+const bursts = new T.Points(bG, new T.ShaderMaterial({
+  uniforms:{uPR:sparkUniforms.uPR},
+  vertexShader:`uniform float uPR; attribute float aLife; attribute float aSeed; varying float vL; varying float vS;
+    void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); gl_PointSize=(2.0+aSeed*4.0)*aLife*uPR*(10.0/-mv.z)*2.2; gl_Position=projectionMatrix*mv; vL=aLife; vS=aSeed; }`,
+  fragmentShader:`varying float vL; varying float vS; void main(){ vec2 c=gl_PointCoord-0.5; float d=length(c);
+    float cr=max(0.0,1.0-abs(c.x)*10.0)*smoothstep(0.5,0.0,abs(c.y))+max(0.0,1.0-abs(c.y)*10.0)*smoothstep(0.5,0.0,abs(c.x));
+    float a=(pow(smoothstep(0.5,0.0,d),2.0)+cr)*vL; if(a<0.01) discard;
+    vec3 col = vS>0.6 ? vec3(1.0,0.92,0.85) : (vS>0.3 ? vec3(1.0,0.5,0.65) : vec3(0.9,0.3,0.45)); gl_FragColor=vec4(col*a,a); }`,
+  transparent:true, depthWrite:false, blending:T.AdditiveBlending
+}));
+bursts.frustumCulled = false; scene.add(bursts);
+let bHead = 0;
+function burst(p, n=80, power=1){
+  for(let k=0;k<n;k++){
+    const i = bHead; bHead = (bHead+1)%NB;
+    bPos[i*3]=p.x; bPos[i*3+1]=p.y; bPos[i*3+2]=p.z;
+    const th=Math.random()*6.283, ph=Math.acos(2*Math.random()-1), sp=(1.2+Math.random()*3)*power;
+    bVel[i*3]=Math.sin(ph)*Math.cos(th)*sp; bVel[i*3+1]=Math.sin(ph)*Math.sin(th)*sp+.8; bVel[i*3+2]=Math.cos(ph)*sp;
+    bLife[i]=1;
+  }
+}
+function updateBursts(dt){
+  let any=false;
+  for(let i=0;i<NB;i++){ if(bLife[i]<=0) continue; any=true;
+    bVel[i*3]*=.95; bVel[i*3+1]=bVel[i*3+1]*.95-1.6*dt; bVel[i*3+2]*=.95;
+    bPos[i*3]+=bVel[i*3]*dt; bPos[i*3+1]+=bVel[i*3+1]*dt; bPos[i*3+2]+=bVel[i*3+2]*dt;
+    bLife[i]=Math.max(0,bLife[i]-dt*.85);
+  }
+  if(any){ bG.attributes.position.needsUpdate=true; bG.attributes.aLife.needsUpdate=true; }
+}
+
+/* ---------- materials ---------- */
+const M = {
+  roseGold: new T.MeshPhysicalMaterial({color:'#E9B19A', metalness:1, roughness:.3, roughnessMap:rough, clearcoat:.5, clearcoatRoughness:.1, envMapIntensity:1.35}),
+  gold: new T.MeshPhysicalMaterial({color:'#F3CBAE', metalness:1, roughness:.16, envMapIntensity:1.5}),
+  lacquer: new T.MeshPhysicalMaterial({color:'#4E0D26', metalness:.1, roughness:.28, roughnessMap:rough, clearcoat:1, clearcoatRoughness:.05, envMapIntensity:1.25}),
+  bullet: new T.MeshPhysicalMaterial({color:'#B3173F', roughness:.36, clearcoat:.55, clearcoatRoughness:.25, sheen:.6, sheenColor:new T.Color('#FF8FA8'), envMapIntensity:1.1}),
+  nude: new T.MeshPhysicalMaterial({color:'#C7766C', roughness:.4, clearcoat:.4, envMapIntensity:1}),
+  glass: new T.MeshPhysicalMaterial({color:'#ffffff', metalness:0, roughness:.04, transparent:true, opacity:.28, clearcoat:1, clearcoatRoughness:.02, envMapIntensity:2.4, depthWrite:false}),
+  liquid: new T.MeshPhysicalMaterial({color:'#E84A78', roughness:.12, clearcoat:1, clearcoatRoughness:.05, sheen:.5, sheenColor:new T.Color('#ffd0dc'), envMapIntensity:1.3}),
+  bristle: new T.MeshPhysicalMaterial({color:'#F4CFCC', roughness:.8, normalMap:bristleNormal, normalScale:new T.Vector2(.9,.9), sheen:1, sheenColor:new T.Color('#ffffff'), sheenRoughness:.5, envMapIntensity:.9}),
+  powder: new T.MeshPhysicalMaterial({color:'#E6A698', roughness:.92, normalMap:powderNormal, normalScale:new T.Vector2(.7,.7), envMapIntensity:.8}),
+  mirror: new T.MeshPhysicalMaterial({color:'#ffffff', metalness:1, roughness:.03, envMapIntensity:1.6})
+};
+const lathe = (pts, seg=48) => new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])), seg);
+function mesh(g, m){ const o=new T.Mesh(g,m); o.castShadow=true; o.receiveShadow=true; return o; }
+
+function makeLipstick(bulletMat){
+  const g = new T.Group(), inner = new T.Group(); g.add(inner);
+  inner.add(mesh(lathe([[0,0],[.31,0],[.345,.03],[.35,.06],[.35,.95],[.335,1.0],[0,1.0]]), M.roseGold));
+  const collar = mesh(lathe([[0,1.0],[.3,1.0],[.3,1.36],[.28,1.38],[0,1.38]]), M.gold); inner.add(collar);
+  const bg = new T.CylinderGeometry(.245,.245,.78,48,16);
+  const p = bg.attributes.position;
+  for(let i=0;i<p.count;i++){ const x=p.getX(i), y=p.getY(i); p.setY(i, Math.min(y, -.05 + 1.0*(.245 - x))); }
+  bg.computeVertexNormals();
+  const b = mesh(bg, bulletMat); b.position.y = 1.38 + .39; inner.add(b);
+  inner.position.y = -1.0;
+  return g;
+}
+function makeCap(){ const g=new T.Group(); const c=mesh(lathe([[0,0],[.33,0],[.36,.03],[.36,1.05],[.33,1.1],[0,1.1]]), M.roseGold); c.position.y=-.55; g.add(c); return g; }
+function makeGloss(){
+  const g = new T.Group(), inner = new T.Group(); g.add(inner);
+  const liquid = mesh(lathe([[0,.05],[.2,.05],[.22,.1],[.22,1.22],[.18,1.3],[0,1.3]]), M.liquid); inner.add(liquid);
+  const glass = new T.Mesh(lathe([[0,0],[.23,0],[.27,.05],[.27,1.32],[.22,1.4],[.13,1.44],[.13,1.52],[0,1.52]]), M.glass); glass.renderOrder = 2; inner.add(glass);
+  const cap = mesh(lathe([[0,1.5],[.2,1.5],[.21,1.53],[.21,2.38],[.19,2.42],[0,2.42]]), M.lacquer); inner.add(cap);
+  const band = mesh(new T.CylinderGeometry(.215,.215,.08,40), M.gold); band.position.y = 1.56; inner.add(band);
+  inner.position.y = -1.2;
+  return g;
+}
+function makeBrush(handleMat){
+  const g = new T.Group(), inner = new T.Group(); g.add(inner);
+  inner.add(mesh(lathe([[0,0],[.06,0],[.1,.3],[.135,1.5],[.13,2.15],[0,2.15]]), handleMat));
+  inner.add(mesh(lathe([[0,2.1],[.135,2.1],[.15,2.16],[.17,2.66],[.19,2.72],[0,2.72]]), M.roseGold));
+  inner.add(mesh(lathe([[0,3.62],[.09,3.58],[.2,3.4],[.25,3.12],[.24,2.88],[.19,2.7],[0,2.7]], 56), M.bristle));
+  inner.position.y = -1.8;
+  return g;
+}
+function makeCompact(){
+  const g = new T.Group();
+  const base = mesh(lathe([[0,0],[.7,0],[.75,.04],[.76,.14],[.72,.18],[.62,.18],[.62,.12],[0,.12]], 64), M.roseGold); g.add(base);
+  const pw = mesh(new T.CylinderGeometry(.61,.61,.03,64), M.powder); pw.position.y = .135; g.add(pw);
+  const hinge = new T.Group(); hinge.position.set(0,.18,-.72); g.add(hinge);
+  const lid = mesh(lathe([[0,0],[.7,0],[.75,.04],[.76,.12],[.7,.14],[0,.14]], 64), M.roseGold);
+  lid.rotation.x = Math.PI; lid.position.set(0,.0,.72); hinge.add(lid);
+  const mir = new T.Mesh(new T.CircleGeometry(.62,64), M.mirror); mir.rotation.x = Math.PI/2; mir.position.set(0,-.002,.72); hinge.add(mir);
+  hinge.rotation.x = -1.95;
+  return g;
+}
+
+/* ---------- objects + layout ---------- */
+const objs = [];
+function add(o, d){
+  o.rotation.order = 'ZXY';
+  o.userData = Object.assign({ base:new T.Vector3(...d.p), scale:d.s, rz:d.rz||0, rx:d.rx||0, ry:Math.random()*6, spin:d.spin??.25, spinV:0,
+    amp:d.amp??.12, fs:.5+Math.random()*.4, ph:Math.random()*6, par:d.par??.3, delay:d.delay??0, label:d.label, item:d.item }, {});
+  o.scale.setScalar(.0001);
+  root.add(o); objs.push(o); return o;
+}
+add(makeLipstick(M.bullet), {p:[-1.5,1.35,1.9], s:1.0, rz:-.55, rx:.35, spin:.35, par:.55, delay:.1, label:'Batom', item:'batom'});
+add(makeCap(), {p:[-.35,2.05,.8], s:.9, rz:.9, rx:.4, spin:.2, par:.4, delay:.25, label:'Batom', item:'batom'});
+add(makeGloss(), {p:[2.55,1.45,.7], s:1.0, rz:.55, rx:.2, spin:.3, par:.45, delay:.35, label:'Lip gloss', item:'gloss'});
+add(makeBrush(M.lacquer), {p:[1.95,-1.55,1.3], s:.95, rz:-2.35, rx:.3, spin:.2, par:.55, delay:.5, label:'Pincel de base', item:'pincelbase'});
+add(makeCompact(), {p:[-.25,-1.65,.9], s:1.05, rz:.15, rx:1.05, spin:.18, par:.4, delay:.65, label:'Contorno compacto', item:'contorno'});
+add(makeLipstick(M.nude), {p:[3.9,-.6,-3.2], s:.75, rz:.8, rx:.2, spin:.3, par:.15, delay:.8, label:'Batom', item:'batom'});
+add(makeBrush(M.roseGold), {p:[-3.1,2.4,-3.8], s:.8, rz:-.9, spin:.2, par:.12, delay:.9, label:'Kit de pincéis', item:'kitpinceis'});
+add(makeBrush(M.lacquer), {p:[3.4,-2.7,4.0], s:1.3, rz:-2.5, rx:.5, spin:.15, par:.9, delay:.2, amp:.06, label:'Pincel de base', item:'pincelbase'});
+
+let layout = {x:2.1, y:.05, s:.88, z:10};
+function resize(){
+  const w = hero.clientWidth, h = hero.clientHeight, a = w/h;
+  renderer.setSize(w, h, false);
+  camera.aspect = a;
+  if(a < .8){ layout = {x:.25, y:1.75, s:.6, z:15.5}; }
+  else if(a < 1.25){ layout = {x:1.0, y:.95, s:.78, z:12}; }
+  else { layout = {x:2.15, y:.08, s:.9, z:10}; }
+  camera.position.z = layout.z; camera.updateProjectionMatrix();
+  root.position.set(layout.x, layout.y, 0); root.scale.setScalar(layout.s);
+  sparkUniforms.uPR.value = renderer.getPixelRatio();
+  if(reduce) render(0);
+}
+addEventListener('resize', resize);
+
+/* ---------- interaction ---------- */
+const ptr = {x:0,y:0}, ps = {x:0,y:0};
+const ray = new T.Raycaster(), ndc = new T.Vector2();
+const tip = document.getElementById('tip');
+let hoverObj = null, downAt = null;
+function setNDC(e){ const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1); }
+function pick(){
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(objs, true);
+  if(hits.length){ let o = hits[0].object; while(o && !objs.includes(o)) o = o.parent; return o; }
+  // área de toque generosa: produto mais próximo na tela
+  const r = canvas.getBoundingClientRect(), lim = (isTouch ? 56 : 26), v = new T.Vector3();
+  let best = null, bd = lim;
+  objs.forEach(o => { o.getWorldPosition(v).project(camera);
+    const d = Math.hypot((v.x-ndc.x)*r.width/2, (v.y-ndc.y)*r.height/2); if(d < bd){ bd = d; best = o; } });
+  return best;
+}
+addEventListener('pointermove', e => {
+  ptr.x = (e.clientX/innerWidth)*2-1; ptr.y = (e.clientY/innerHeight)*2-1;
+  if(e.pointerType === 'mouse' && e.target === canvas){
+    setNDC(e); const o = pick();
+    hoverObj = o; canvas.style.cursor = o ? 'pointer' : 'default';
+    if(o){ tip.innerHTML = `${o.userData.label}<small>clique para pôr na nécessaire</small>`; tip.style.left = e.clientX+'px'; tip.style.top = e.clientY+'px'; tip.classList.add('show'); }
+    else tip.classList.remove('show');
+  } else if(e.target !== canvas) tip.classList.remove('show');
+}, {passive:true});
+canvas.addEventListener('pointerleave', () => { tip.classList.remove('show'); hoverObj = null; });
+canvas.addEventListener('pointerdown', e => { downAt = {x:e.clientX, y:e.clientY, t:performance.now()}; });
+canvas.addEventListener('pointerup', e => {
+  if(!downAt) return;
+  const d = Math.hypot(e.clientX-downAt.x, e.clientY-downAt.y), dt = performance.now()-downAt.t; downAt = null;
+  if(d > 10 || dt > 600) return;
+  setNDC(e);
+  const o = pick();
+  const wp = new T.Vector3();
+  if(o){
+    o.getWorldPosition(wp); burst(wp, 110, 1.2);
+    o.userData.spinV += 14;
+    o.userData.kick = 1;
+    window.LB.addItem(o.userData.item, {x:e.clientX, y:e.clientY});
+    hideHint();
+  } else {
+    ray.setFromCamera(ndc, camera);
+    const pl = new T.Plane(new T.Vector3(0,0,1), -1);
+    if(ray.ray.intersectPlane(pl, wp)) burst(wp, 50, .8);
+  }
+  if(reduce) render(0);
+});
+// giroscópio (Android; no iOS exige permissão, então usamos só o toque)
+addEventListener('deviceorientation', e => {
+  if(e.gamma == null) return;
+  ptr.x = Math.max(-1, Math.min(1, e.gamma/30)); ptr.y = Math.max(-1, Math.min(1, (e.beta-45)/30));
+}, {passive:true});
+const hint = document.getElementById('sceneHint');
+if(!isTouch) hint.querySelector('span').textContent = 'Passe o mouse e clique nos produtos';
+let hintHidden = false;
+function hideHint(){ if(hintHidden) return; hintHidden = true; hint.style.transition='opacity .5s'; hint.style.opacity='0'; }
+
+/* ---------- loop ---------- */
+let t = 0, last = performance.now(), running = false, raf = 0;
+const easeOutCubic = x => 1-Math.pow(1-x,3);
+const easeOutBack = x => { const c1=1.70158, c3=c1+1; return 1 + c3*Math.pow(x-1,3) + c1*Math.pow(x-1,2); };
+const clamp01 = x => Math.max(0, Math.min(1, x));
+function render(dt){
+  t += dt;
+  const intro = reduce ? 1 : clamp01((t-.2)/2.4);
+  const pr = easeOutCubic(intro);
+  sparkUniforms.uProgress.value = reduce ? 1.1 : pr*1.12;
+  sparkUniforms.uTime.value = t;
+  const rows = Math.max(1, Math.ceil(clamp01(pr*1.03)*SU));
+  rg.setDrawRange(0, Math.min(TOTAL_IDX, rows*PER_ROW));
+  ps.x += (ptr.x-ps.x)*.05; ps.y += (ptr.y-ps.y)*.05;
+  const sp = clamp01(scrollY / Math.max(1, hero.clientHeight));
+  root.rotation.x = -.18 + ps.y*.12 + sp*.35;
+  root.rotation.y = -.12 + ps.x*.22;
+  root.rotation.z = Math.sin(t*.25)*.015;
+  camera.position.x = ps.x*.35; camera.position.y = -ps.y*.2 - sp*.8;
+  camera.position.z = layout.z + sp*1.5;
+  camera.lookAt(0, -sp*.6, 0);
+  objs.forEach(o => {
+    const u = o.userData;
+    const a = reduce ? 1 : clamp01((t - .6 - u.delay)/.9);
+    u.kick = (u.kick||0)*.92;
+    o.scale.setScalar(Math.max(.0001, u.scale*easeOutBack(a)*(1+u.kick*.18)*(o===hoverObj?1.06:1)));
+    o.position.set(u.base.x + ps.x*u.par, u.base.y + Math.sin(t*u.fs+u.ph)*u.amp - ps.y*u.par*.6, u.base.z);
+    u.spinV *= .955;
+    u.ry += (u.spin + u.spinV)*dt;
+    o.rotation.set(u.rx + Math.sin(t*.4+u.ph)*.06, u.ry, u.rz + Math.sin(t*.5+u.ph)*.08);
+  });
+  updateBursts(dt);
+  renderer.render(scene, camera);
+}
+function frame(now){
+  if(!running) return;
+  raf = requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now-last)/1000); last = now;
+  render(dt);
+}
+function play(){ if(running || reduce) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+function pause(){ running = false; cancelAnimationFrame(raf); }
+resize();
+if(reduce){ t = 10; render(0); }
+else {
+  let heroVisible = true;
+  new IntersectionObserver(es => es.forEach(en => { heroVisible = en.isIntersecting; heroVisible && !document.hidden ? play() : pause(); }), {threshold:0}).observe(hero);
+  document.addEventListener('visibilitychange', () => document.hidden ? pause() : (heroVisible && play()));
+  play();
+}
+window.LB.scene = {burst, objs, renderer};
+}
+})();
+</script>
+</body>
+</html>
